@@ -3,7 +3,7 @@ return {
   {
     "navarasu/onedark.nvim",
     lazy = false,
-    priority = 1000,
+    priority = 1002,
 
     config = function()
       require("onedark").setup({
@@ -77,51 +77,27 @@ return {
   -- Simple statusline at the bottom
   {
     "nvim-lualine/lualine.nvim",
-    event = "VeryLazy",
-
     dependencies = {
       "nvim-tree/nvim-web-devicons",
     },
 
-    opts = {
-      options = {
-        theme = "auto",
-        globalstatus = true,
+    opts = function(_, opts)
+      opts = opts or {}
 
-        section_separators = {
-          left = "",
-          right = "",
-        },
+      opts.options = opts.options or {}
+      opts.options.theme = "auto"
+      opts.options.globalstatus = true
 
-        component_separators = {
-          left = "",
-          right = "",
-        },
-      },
+      opts.sections = {
+        lualine_a = { "mode" },
+        lualine_b = { "branch", "diff", "diagnostics" },
+        lualine_c = { "filename" },
+        lualine_x = { "encoding", "fileformat", "filetype" },
+        lualine_y = { "progress" },
+        lualine_z = { "location" },
+      }
 
-      sections = {
-        lualine_a = {},
-        lualine_b = {},
-        lualine_c = {
-          {
-            "filename",
-            path = 1,
-          },
-        },
-
-        lualine_x = {
-          "diagnostics",
-          "filetype",
-        },
-
-        lualine_y = {
-          "location",
-        },
-
-        lualine_z = {
-          "progress",
-        },
-      },
-    },
-  },
+      return opts
+    end,
+  },  
 }
