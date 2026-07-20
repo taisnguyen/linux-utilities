@@ -62,3 +62,6 @@ require("lazy").setup({
     enabled = true,
   },
 })
+
+vim.keymap.set("n", "<S-l>", "<cmd>bnext<CR>")
+vim.keymap.set("n", "<S-h>", "<cmd>bprevious<CR>")
